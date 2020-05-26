@@ -34,7 +34,8 @@ The editor is completely separated from the API, so it can be swapped with anoth
 
 The only critical requirement for a target platform is a WebView component that could handle HTML5 code editor.
 
-Directory structure:
+## Directory structure
+
 * `editor` - HTML5 Editor
 * `harbour-seabass` - Sailfish OS application  
 * `ubports-seabass` - UBports application  
