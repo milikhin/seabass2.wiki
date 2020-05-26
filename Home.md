@@ -30,7 +30,7 @@ Message flow implementations may vary across supported platforms:
 * `runJavaScript` and `onNavigationRequested` supported by WebEngineView are used for UBports
 
 The message-based API is the only way of interaction between UI and the editor.
-The editor is completely separated from the API, so it be swapped with another one if needed.
+The editor is completely separated from the API, so it can be swapped with another one if needed.
 
 The only critical requirement for a target platform is a WebView component that could handle HTML5 code editor.
 
