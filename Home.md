@@ -14,12 +14,11 @@ The following key principles defines the Seabass architecture:
 
 The key principles principles results in the following decisions.  
 The application consists of two components (to provide great UX and cross platform availability the same time):
-* Platform-specific application  
-   The platform-specific application provides native UI and contains no business logic (editor itself).  
-   For the current target platforms it is a pure QML application to keep things simple.
+* Platform-specific GUI
+   The platform-specific application provides native UI.  
+   For the current target platforms it is a pure QML application (to keep things simple) with `pyotherside` being used when QML is not enough.
 * Platform-agnostic editor engine  
-   HTML5 application for the webView provides business logic (editor itself) and no UI.  
-   Why HTML5? Because there are great ready to use web-editors available, that have no match among native QML components.
+   HTML5 application for the webView provides business logic (the editor itself).
    
 Hence all the core functionality is contained in a platform-independend web application.
 To keep things simple Seabass relies heavily on upstream code editor component with as few modifications as possible.
@@ -30,14 +29,17 @@ Message flow implementations may vary across supported platforms:
 * `runJavaScript` and `onNavigationRequested` supported by WebEngineView are used for UBports
 
 The message-based API is the only way of interaction between UI and the editor.
-The editor is completely separated from the API, so it can be swapped with another one if needed.
+The editor is completely separated from the API, so it can be swapped with another one (like codemirror-next for example) if needed.
 
 The only critical requirement for a target platform is a WebView component that could handle HTML5 code editor.
 
 ## Directory structure
 
 * `editor` - HTML5 Editor
-* `harbour-seabass` - Sailfish OS application  
-* `ubports-seabass` - UBports application  
+* `generic` - platform-independent components that can be used within native applications across different platforms  
+   * `py-backend` - pytotherside code, used to interact with the OS when QML is not enough, to list directory's content for example. Currently used by `ubports-seabass` app.  
+   * `qml` - common QML components, contains Editor API implementation
+* `harbour-seabass` - Sailfish OS application
+* `ubports-seabass` - UBports application
 
-`/harbour-seabass/qml/generic` and `ubports-seabass/qml/generic` directories contain **exactly the same files**  -- QML code that is shared between the Sailfish OS and UBports applications (ideally these files should not be duplicated, but copied somehow from a single location as a build step).
+`/harbour-seabass/qml/generic` and `ubports-seabass/qml/generic` are links to `generic/qml` directory.
