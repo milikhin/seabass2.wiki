@@ -1,10 +1,5 @@
 # Design decisions
 
-## Target platforms
-
-* Sailfish OS
-* Ubuntu Touch
-
 ## Architecture
 
 The key principles principles results in the following decisions.  
